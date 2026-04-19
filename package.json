@@ -1,0 +1,25 @@
+{
+  "name": "wrong-way-watch",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Real-time wrong-way driver detection beyond highway ramps — operator dashboard + rider alerts, backed by a local Node/SQLite API.",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "install:all": "npm install && npm install --workspace client && npm install --workspace server",
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --workspace server run dev",
+    "dev:client": "npm --workspace client run dev",
+    "build": "npm --workspace client run build",
+    "start": "npm --workspace server run start",
+    "clean": "rm -rf client/node_modules server/node_modules node_modules client/dist server/dist server/data"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
